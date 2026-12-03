@@ -88,3 +88,6 @@ class Answer(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     trace: list[str] = Field(default_factory=list)
     action_proposal: ActionProposal | None = None
+    warnings: list[str] = Field(default_factory=list)
+    inferences: list[str] = Field(default_factory=list)
+    answer_id: str | None = None

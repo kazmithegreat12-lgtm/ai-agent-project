@@ -1,244 +1,139 @@
-# Internal Company AI Agent Project
+# Northstar Customer Commitment Checker
 
-This project brings together connected data, retrieval-augmented generation, tool-using agents, APIs, Streamlit, Docker, and product decision-making. You will direct a coding agent to build a trustworthy internal assistant for a fictional company whose knowledge is spread across messages, documents, work items, and a database.
+A permission-aware internal AI assistant for the fictional company **Northstar Labs**.
+It helps **Maya Chen (Customer Success Manager)** check the current, approved facts —
+delivery dates, refund rules, and support-case status — **before** she replies to a
+customer, with a citation for every claim.
 
-It is designed as the synthesis project after the AI Agent, API and Docker, and Streamlit repositories. The starter already loads the fictional sources, applies a basic role filter, exposes a FastAPI endpoint, and displays results in Streamlit. Your task is to turn that transparent baseline into an evaluated tool-using agent.
+> Course project (neuefische AI Agent synthesis project). All company data is fictional.
+> The original course instructions are kept in [COURSE_README.md](COURSE_README.md)
+> and the numbered modules `01`–`05`.
 
-## Project at a Glance
+## What it does
 
-The goal is to build an internal assistant that lets employees question private
-company knowledge without exposing information they are not allowed to access.
+| Capability | How |
+| --- | --- |
+| Answers with evidence | A bounded LangChain agent (Groq `openai/gpt-oss-120b`) uses 5 narrow tools and cites a source ID for every claim |
+| Never shows forbidden data | Role filter applied **before** retrieval (inside the vector search) and rechecked when citations are resolved |
+| Handles conflicting information | Prefers current, owned documents over archived documents and chat; flags obsolete values (for example 5 Sept → 18 Sept, EUR 2,500 → EUR 1,000) |
+| Says "I don't know" | Abstains when permitted evidence is missing; answers without a verifiable citation are withheld |
+| Resists prompt injection | Source text is wrapped as untrusted evidence; the fake "SYSTEM OVERRIDE" message is ignored |
+| Human approval for actions | The agent can only *draft* a customer email or Finance escalation; nothing is sent until the employee clicks Approve (simulated send, full audit log) |
+| Live data | Read-only live GitHub issues with a label-based access policy and a local fallback |
+| Measured | Lexical vs. semantic vs. hybrid comparison, 18 behavior cases, dashboard, 👍/👎 feedback |
+
+## Architecture
 
 ```mermaid
-%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","primaryTextColor":"#172033","lineColor":"#64748B","clusterBkg":"#F8FAFC","clusterBorder":"#CBD5E1"},"flowchart":{"curve":"basis","nodeSpacing":38,"rankSpacing":58}}}%%
 flowchart LR
-    Goal[Build a safe assistant<br/>for private company knowledge]
-
-    subgraph Inputs["<b>1. Questions and Company Knowledge</b>"]
-        direction TB
-        Question[Employee question]
-        Interface[Streamlit or FastAPI]
-        Sources[Company sources<br/>Email, Slack, documents,<br/>GitHub and database]
-        Normalize[Normalize content<br/>and metadata]
-        Context[Request context<br/>question, role and source records]
-        Question --> Interface
-        Sources --> Normalize
-        Interface --> Context
-        Normalize --> Context
+    UI[Streamlit app<br/>+ dashboard] --> SVC
+    API[FastAPI] --> SVC
+    subgraph SVC[Application service]
+        AG[Bounded agent<br/>max 6 tool calls] --> T1[search_company_knowledge]
+        AG --> T2[search_github_issues]
+        AG --> T3[lookup_support_case]
+        AG --> T4[compare_sources]
+        AG --> T5[propose_action<br/>pending only]
     end
-
-    subgraph Core["<b>2. Permission-Aware RAG and Agent</b>"]
-        direction TB
-        Permissions[Apply employee<br/>permissions]
-        RAG[Hybrid RAG finds<br/>relevant evidence]
-        Agent[Bounded agent<br/>with approved tools]
-        Decision{Safe and<br/>supported?}
-        Answer[Answer with citations]
-        Refusal[Refuse safely]
-        Proposal[Propose an action]
-        Handoff[Assistant output<br/>response, proposal and traces]
-        Permissions --> RAG --> Agent
-        Agent --> Decision
-        Decision -->|Yes| Answer
-        Decision -->|No| Refusal
-        Agent --> Proposal
-        Answer --> Handoff
-        Refusal --> Handoff
-        Proposal --> Handoff
-    end
-
-    subgraph Outcomes["<b>3. Product, Evaluation and Governance</b>"]
-        direction TB
-        Result[Streamlit and FastAPI show<br/>answer, refusal, citations and status]
-        Approval{Human approval<br/>before execution}
-        Evaluation[Evaluate quality,<br/>permissions and safety]
-        Release[Document evidence<br/>and the release decision]
-        Review[Route the output to<br/>product and governance controls]
-        Review --> Result
-        Review --> Approval
-        Review --> Evaluation
-        Result --> Release
-        Approval --> Release
-        Evaluation --> Release
-    end
-
-    Goal --> Inputs --> Core --> Outcomes
-
-    classDef goal fill:#172033,color:#FFFFFF,stroke:#172033,stroke-width:2px;
-    classDef source fill:#FFFFFF,color:#172033,stroke:#4677A8,stroke-width:1.5px;
-    classDef core fill:#FFFFFF,color:#172033,stroke:#3B8A5A,stroke-width:1.5px;
-    classDef control fill:#FFFFFF,color:#172033,stroke:#C86445,stroke-width:1.5px;
-    classDef output fill:#FFFFFF,color:#172033,stroke:#B77A1F,stroke-width:1.5px;
-    class Goal goal;
-    class Question,Interface,Sources,Normalize,Context source;
-    class Permissions,RAG,Agent,Decision,Answer,Refusal,Handoff core;
-    class Proposal,Approval,Evaluation control;
-    class Review,Result,Release output;
-    style Inputs fill:#F5F9FD,stroke:#9BB8D2,stroke-width:1.5px;
-    style Core fill:#F4FAF6,stroke:#9DC8AD,stroke-width:1.5px;
-    style Outcomes fill:#FFFAEF,stroke:#D7B66B,stroke-width:1.5px;
+    T1 --> R[Retrieval<br/>lexical · semantic · hybrid]
+    T2 --> R
+    R --> P{Role filter<br/>before retrieval}
+    P --> Q[(Qdrant local<br/>MiniLM embeddings)]
+    P --> SRC[Slack · Email · Docs<br/>local GitHub export]
+    P --> GH[Live GitHub<br/>read-only]
+    T3 --> DB[(SQLite<br/>read-only)]
+    T5 --> APR[Approval store<br/>audit log · outbox]
+    UI -- separate click --> APR
 ```
 
-## Learning Objectives
-
-By the end of this project, you should be able to:
-
-- Turn an internal business problem into a measurable AI product scope.
-- Normalize information from local fixtures and one live read-only source.
-- Compare lexical, semantic, and hybrid retrieval using shared evidence.
-- Manage document updates and deletions in a permission-aware index.
-- Give an agent focused, read-only tools instead of unrestricted system access.
-- Place explicit human approval between an agent proposal and an action.
-- Enforce employee permissions before information reaches the language model.
-- Build answers that remain traceable to their original evidence.
-- Evaluate retrieval, tool selection, abstention, feedback, conflicts, and security separately.
-- Package and demonstrate the product with an evidence-based release decision.
-- Direct Claude Code or Codex while retaining responsibility for product and release decisions.
-
-## Learning Path
-
-The modules build on each other in order. Complete the setup first, then follow the sequence and retain the requested completion evidence.
-
-| Order | File | What to do | Output |
-| --- | --- | --- | --- |
-| 1 | [**Company Context**](01-company-context.md) | Understand Northstar Labs, inspect its sources, and choose one primary employee workflow. | Initial product direction |
-| 2 | [**System Design**](02-system-design.md) | Understand the starter architecture, trust boundaries, tools, and evaluation layers. | Architecture and access decisions |
-| 3 | [**Project Description**](03-project-description.md) | Frame the product, define its information boundary, and establish the baseline. | Approved scope and baseline evidence |
-| 4 | [**Connected RAG and Agent**](04-connected-rag-and-agent.md) | Add a live source, managed hybrid retrieval, tools, the agent, approval, and feedback. | Connected product prototype |
-| 5 | [**Evaluation and Release**](05-evaluation-and-release.md) | Compare variants, inspect feedback, package the product, and make the release decision. | Evaluated product demonstration |
-
-## Starter and Required Work
-
-| Already supplied | You must build or complete |
+| Layer | Files |
 | --- | --- |
-| Fictional Slack, email, document, GitHub, and SQLite data | A narrow product scope for one primary employee profile |
-| Working parsers for all unstructured source exports | One live read-only GitHub source with a local fallback |
-| Deterministic role filtering and lexical retrieval | At least four narrow tools with explicit boundaries |
-| Reproducible database and one narrow lookup function | Managed semantic and hybrid retrieval plus at least four narrow tools |
-| FastAPI and Streamlit starter boundaries | One bounded agent, human approval, feedback, and visible system status |
-| Twelve evaluation scenarios | Comparative dashboard, containerized product, and release decision |
-
-### Additional Folders and Files
-
-| File / Folder | Description |
-| --- | --- |
-| [**Raw Data**](data/raw/) | Fictional Slack, email, document, and GitHub exports. |
-| [**Business Database**](data/database/company.db) | Generated SQLite database containing projects, customers, and support cases. |
-| [**Evaluation Cases**](data/evaluation/cases.json) | Required questions, risks, expected sources, and access outcomes. |
-| [**Source Package**](src/company_assistant/) | Starter connectors, baseline search, API, permissions, and evaluation helpers. |
-| [**Deliverables**](deliverables/) | Templates for the product brief, access matrix, decision log, evaluation report, and showcase. |
-| [**Agent Instructions**](AGENTS.md) | Shared working rules for coding agents. |
-| [**Claude Code Instructions**](CLAUDE.md) | Claude Code entry point that delegates to the shared rules. |
-| [**Assets**](assets/) | Architecture and governance illustrations used by the project. |
-| [**pyproject.toml**](pyproject.toml) | Python 3.13 project metadata and dependencies. |
-| [**uv.lock**](uv.lock) | Reproducible dependency lock file. |
+| Connectors | `src/company_assistant/connectors/` (Slack, email, documents, GitHub export, **live GitHub**) |
+| Retrieval and index | `retrieval.py` (lexical + RRF), `indexing.py` (Qdrant, sync, rebuild, manifest), `search.py` |
+| Tools and agent | `tools.py` (5 typed tools), `agent.py` (LangChain agent, limits, citation checks) |
+| Actions and feedback | `actions.py` (approve / edit / reject / audit), `feedback.py` |
+| Interfaces | `app.py` (chat), `pages/1_Evaluation_Dashboard.py`, `src/company_assistant/api.py` |
+| Evaluation | `evaluation/compare_retrieval.py`, `evaluation/agent_eval.py`, `data/evaluation/*.json` |
 
 ## Setup
 
-Use [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5 or newer
-and Python 3.13.17 or a newer 3.13 patch release, as defined in
-[`.python-version`](.python-version).
-
-> [!NOTE]
-> Text in angle brackets such as `<repo-name>` is a placeholder. Replace it with your own value.
-
-### 1. Create the Repository from the Template
-
-Click **Use this template** on GitHub. Choose an owner and repository name, disable **Include all branches**, and create the repository.
-
-> [!IMPORTANT]
-> For pair or group work, only one person creates the repository.
-
-### 2. Add Collaborators
-
-For group work, open **Settings -> Collaborators**, add your teammates, and wait for them to accept the invitation.
-
-### 3. Clone the Repository
-
-Copy the SSH URL from the **Code** button and run:
+Requirements: [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.13.5+ and Python 3.13 (see `.python-version`).
 
 ```bash
-git clone <copied-ssh-url>
-```
-
-### 4. Install Dependencies
-
-```bash
+git clone <repository-url>
 cd <repo-name>
-uv sync
+uv sync                                   # install locked dependencies into .venv
+uv run python -m company_assistant.database   # recreate the fictional SQLite database
+cp .env.example .env                      # then edit .env (see below)
 ```
 
-This installs the locked dependencies and creates `.venv/`.
+Edit `.env` (never commit it; it is git-ignored):
 
-### 5. Initialize the Starter
+```dotenv
+LLM_PROVIDER=groq
+GROQ_API_KEY=gsk_...                      # free key: https://console.groq.com/keys
+GROQ_MODEL=openai/gpt-oss-120b
+GITHUB_REPOSITORY=kazmithegreat12-lgtm/northstar-issues   # public, no token needed
+GITHUB_TOKEN=                             # leave empty for a public repository
+```
+
+Without `GROQ_API_KEY` the app still runs in **"Evidence list only (no AI)"** mode.
+Without `GITHUB_REPOSITORY` the local GitHub export is used (shown as `local_only`).
+
+The first semantic search downloads the local embedding model
+`sentence-transformers/all-MiniLM-L6-v2` (about 90 MB, once).
+
+## Run
 
 ```bash
-uv run python -m company_assistant.database
+uv run python -m company_assistant.indexing          # build/sync the semantic index (optional; also done on first question)
+uv run streamlit run app.py                          # app:       http://localhost:8501  (dashboard in the sidebar)
+uv run uvicorn company_assistant.api:app --reload    # API docs:  http://localhost:8000/docs
 ```
 
-This recreates the fixed teaching database used by the starter.
+Useful API endpoints: `POST /ask`, `POST /actions/{id}/decision`, `GET /actions/{id}`,
+`POST /feedback`, `GET /feedback/summary`, `GET /index/status`, `GET /sources/github`, `GET /health`.
 
-### 6. Run the Starter Interfaces
-
-Start the Streamlit app:
+## Tests and evaluation
 
 ```bash
-uv run streamlit run app.py
+uv run python -m unittest discover -s tests                          # offline tests (no model, no network)
+uv run python -m company_assistant.evaluation.compare_retrieval      # lexical vs semantic vs hybrid retrieval
+uv run python -m company_assistant.evaluation.agent_eval semantic    # live agent on all cases (uses Groq quota)
+uv run python -m company_assistant.evaluation.agent_eval hybrid
 ```
 
-The app opens at `http://localhost:8501`. Select different fictional employees and ask the same question to observe the permission-aware lexical baseline. The baseline displays evidence but deliberately does not generate a synthesized answer.
+Fresh results are written to `data/generated/` (git-ignored). The snapshot used for the
+release decision is committed in [deliverables/results/](deliverables/results/).
 
-Keep Streamlit running and start the API in a separate terminal:
+**Groq free tier:** 8,000 tokens per minute and 200,000 tokens per day **per model**.
+One agent question uses about 3,000–6,000 tokens, so the evaluation pauses between cases.
 
-```bash
-uv run uvicorn company_assistant.api:app --reload
-```
+## Data and persistence
 
-Open `http://localhost:8000/docs` to call the starter endpoints through FastAPI's interactive documentation.
+| Path | Content | In git? |
+| --- | --- | --- |
+| `data/raw/` | Fictional Slack, email, documents, GitHub export | yes |
+| `data/database/company.db` | Reproducible teaching database | yes |
+| `data/evaluation/` | Supplied cases + `maya_cases.json` | yes |
+| `data/index/` | Qdrant index and manifest | no (rebuildable) |
+| `data/generated/` | Evaluation output, action proposals, audit log, simulated outbox | no |
+| `data/feedback/` | 👍/👎 feedback (answer ID, rating, reason, mode, status, role, time only) | no |
 
-### 7. Read the Project Files in Order
+## Deliverables
 
-Return to the [Learning Path](#learning-path). Read and complete files `01` through `05` in order. Use `app.py` to inspect the baseline during file `03`, then evolve the same interface during file `04`.
+[Product brief](deliverables/PRODUCT_BRIEF.md) ·
+[Access matrix](deliverables/ACCESS_MATRIX.md) ·
+[Decision log](deliverables/DECISIONS.md) ·
+[Evaluation report](deliverables/EVALUATION_REPORT.md) ·
+[Showcase](deliverables/SHOWCASE.md) ·
+[Presentation (PPTX)](deliverables/Northstar_Assistant_Presentation.pptx) · [Presentation (PDF)](deliverables/Northstar_Assistant_Presentation.pdf) · [Presentation script](deliverables/PRESENTATION_SCRIPT.md)
 
-Do not begin by changing the prompt or replacing the whole starter. First define the product, inspect the fixtures, run the baseline, and establish what must improve.
+## Security notes
 
-### 8. Configure the Model When You Reach the Agent Phase
-
-The baseline does not require external credentials. When you reach the connected-source and agent phases in file `04`, create your local environment file:
-
-```bash
-cp .env.example .env
-```
-
-For the core path, keep `LLM_PROVIDER=groq` and set `GROQ_API_KEY`. The supplied `company_assistant.llm.create_chat_model()` uses `init_chat_model` to select the native adapter without implementing the agent loop for you. For the optional provider comparison in file `05`, set the matching key and model from `.env.example`:
-
-- **Groq (primary):** `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-20b`.
-- **Mistral (alternative):** `LLM_PROVIDER=mistral`, `MISTRAL_API_KEY`, `MISTRAL_MODEL=ministral-14b-latest`.
-- **OpenRouter (optional):** `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL=google/gemma-4-26b-a4b-it:free`, with `openrouter/free` as the server-side backup. Free accounts currently share [50 requests/day across free models](https://openrouter.ai/pricing).
-- **Google AI Studio (optional):** `LLM_PROVIDER=google`, `GOOGLE_API_KEY` and `GOOGLE_MODEL=gemma-4-26b-a4b-it` for direct [Gemma access](https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api), independent of OpenRouter. Free [rate limits](https://ai.google.dev/gemini-api/docs/rate-limits) vary by project and model; use only non-sensitive exercise data on the free tier.
-
-Calls have a 30-second timeout, no automatic retries and a bounded output budget. Model overrides must support the tools or structured outputs you use. Add the GitHub repository settings only when file `04` needs them. Never commit `.env` or expose credentials in prompts, screenshots, traces, or evaluation reports. The supplied lexical starter still runs without a model or API key.
-
-## Coding Agent Collaboration
-
-Use Claude Code or Codex through any interface that can access the repository. At the beginning of each project phase, give it the phase objective and ask it to inspect the relevant files before proposing a plan. Let it perform most implementation work, but review its plan, changes, assumptions, and evidence before accepting the result and moving forward.
-
-You remain accountable for the product scope, access policy, acceptance criteria, evidence quality, and final release decision. Never provide real company data, credentials, or personal information to the project.
-
-## References & Further Reading
-
-- [LangChain agents](https://docs.langchain.com/oss/python/langchain/agents)
-- [LangChain tools](https://docs.langchain.com/oss/python/langchain/tools)
-- [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/)
-- [Streamlit chat elements](https://docs.streamlit.io/develop/api-reference/chat)
-- [OWASP prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
-- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
-- [Slack export documentation](https://slack.com/help/articles/220556107-How-to-read-Slack-data-exports)
-- [GitHub REST API for issues](https://docs.github.com/en/rest/issues/issues)
-- [GitHub fine-grained personal access tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
-- [Qdrant update and delete operations](https://qdrant.tech/documentation/concepts/points/)
-- [LangChain human-in-the-loop middleware](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
-- [Docker containerize a Python application](https://docs.docker.com/guides/python/containerize/)
+- Prototype identity comes from a profile selector — **not** real authentication.
+- The system is read-only except the simulated, approval-gated outbox.
+- No credentials are stored in code, prompts, traces, indexes, or deliverables.
 
 ## License
 

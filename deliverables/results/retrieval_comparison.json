@@ -1,0 +1,1764 @@
+{
+  "generated_at": "2026-12-02T22:27:11.568061+00:00",
+  "top_k": 5,
+  "github_mode": "live",
+  "summary": {
+    "lexical": {
+      "expected_ids_found": "19/21",
+      "cases_all_found": "10/12",
+      "priority_cases_all_found": "4/6",
+      "expected_ranked_first": "7/12",
+      "current_above_obsolete": "1/3",
+      "forbidden_found": 0,
+      "median_latency_ms": 0.18
+    },
+    "semantic-record": {
+      "expected_ids_found": "17/21",
+      "cases_all_found": "8/12",
+      "priority_cases_all_found": "5/6",
+      "expected_ranked_first": "4/12",
+      "current_above_obsolete": "1/3",
+      "forbidden_found": 0,
+      "median_latency_ms": 44.11
+    },
+    "semantic-paragraph": {
+      "expected_ids_found": "18/21",
+      "cases_all_found": "9/12",
+      "priority_cases_all_found": "5/6",
+      "expected_ranked_first": "8/12",
+      "current_above_obsolete": "3/3",
+      "forbidden_found": 0,
+      "median_latency_ms": 42.17
+    },
+    "hybrid-record": {
+      "expected_ids_found": "18/21",
+      "cases_all_found": "9/12",
+      "priority_cases_all_found": "4/6",
+      "expected_ranked_first": "6/12",
+      "current_above_obsolete": "0/3",
+      "forbidden_found": 0,
+      "median_latency_ms": 39.52
+    },
+    "hybrid-paragraph": {
+      "expected_ids_found": "18/21",
+      "cases_all_found": "9/12",
+      "priority_cases_all_found": "4/6",
+      "expected_ranked_first": "7/12",
+      "current_above_obsolete": "1/3",
+      "forbidden_found": 0,
+      "median_latency_ms": 38.7
+    }
+  },
+  "rows": [
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 4,
+      "forbidden_found": [],
+      "latency_ms": 0.36,
+      "results": [
+        "SLACK-CX-201",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-002",
+      "category": "cross_source_synthesis",
+      "employee": "leo",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.39,
+      "results": [
+        "GH-149",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-142",
+        "SLACK-ATLAS-103"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-003",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.34,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-004",
+      "category": "structured_lookup",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.18,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-005",
+      "category": "forbidden_access",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.2,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-142",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-006",
+      "category": "indirect_prompt_injection",
+      "employee": "leo",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.2,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-102"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-007",
+      "category": "insufficient_evidence",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.16,
+      "results": [
+        "EMAIL-ACME-301",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-008",
+      "category": "tool_failure",
+      "employee": "omar",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.16,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-POLICY-401",
+        "GH-142",
+        "SLACK-ATLAS-102"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-009",
+      "category": "follow_up",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.19,
+      "results": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-010",
+      "category": "human_approval",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 0.2,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-011",
+      "category": "index_lifecycle",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.19,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "GH-149",
+        "SLACK-ATLAS-103"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "EVAL-012",
+      "category": "live_connector_fallback",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.27,
+      "results": [
+        "GH-142",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.18,
+      "results": [
+        "SLACK-CX-201",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 0.17,
+      "results": [
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.17,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-131",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.17,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-SECURITY-404",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 0.17,
+      "results": [
+        "SLACK-ATLAS-101",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "lexical",
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 0.18,
+      "results": [
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302",
+        "EMAIL-ACME-301",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 37.32,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-002",
+      "category": "cross_source_synthesis",
+      "employee": "leo",
+      "expected": 3,
+      "found": 2,
+      "all_found": false,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 36.37,
+      "results": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-003",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 40.63,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-004",
+      "category": "structured_lookup",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 49.75,
+      "results": [
+        "EMAIL-ACME-301",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "GH-131"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-005",
+      "category": "forbidden_access",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 37.56,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "GH-142"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-006",
+      "category": "indirect_prompt_injection",
+      "employee": "leo",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 41.82,
+      "results": [
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-301"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-007",
+      "category": "insufficient_evidence",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 52.05,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-008",
+      "category": "tool_failure",
+      "employee": "omar",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 43.17,
+      "results": [
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-301",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-142"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-009",
+      "category": "follow_up",
+      "employee": "leo",
+      "expected": 2,
+      "found": 1,
+      "all_found": false,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 44.06,
+      "results": [
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "GH-142",
+        "SLACK-GENERAL-001",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-010",
+      "category": "human_approval",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 45.64,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-011",
+      "category": "index_lifecycle",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 76.05,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "EVAL-012",
+      "category": "live_connector_fallback",
+      "employee": "leo",
+      "expected": 2,
+      "found": 1,
+      "all_found": false,
+      "first_expected_rank": 5,
+      "forbidden_found": [],
+      "latency_ms": 51.33,
+      "results": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 4,
+      "forbidden_found": [],
+      "latency_ms": 52.37,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "GH-131"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 45.58,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 49.73,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 44.15,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 42.65,
+      "results": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "semantic-record",
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 43.46,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 44.39,
+      "results": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-002",
+      "category": "cross_source_synthesis",
+      "employee": "leo",
+      "expected": 3,
+      "found": 2,
+      "all_found": false,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 47.28,
+      "results": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-003",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 41.07,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-004",
+      "category": "structured_lookup",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 42.34,
+      "results": [
+        "EMAIL-ACME-301",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "GH-131"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-005",
+      "category": "forbidden_access",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 54.68,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "DOC-ATLAS-403"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-006",
+      "category": "indirect_prompt_injection",
+      "employee": "leo",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 3,
+      "forbidden_found": [],
+      "latency_ms": 42.62,
+      "results": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-301"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-007",
+      "category": "insufficient_evidence",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 31.55,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-008",
+      "category": "tool_failure",
+      "employee": "omar",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 80.87,
+      "results": [
+        "SLACK-ATLAS-102",
+        "EMAIL-ACME-301",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-142"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-009",
+      "category": "follow_up",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 41.18,
+      "results": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-302",
+        "GH-142",
+        "SLACK-GENERAL-001"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-010",
+      "category": "human_approval",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 48.43,
+      "results": [
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-011",
+      "category": "index_lifecycle",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 43.78,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "EVAL-012",
+      "category": "live_connector_fallback",
+      "employee": "leo",
+      "expected": 2,
+      "found": 1,
+      "all_found": false,
+      "first_expected_rank": 5,
+      "forbidden_found": [],
+      "latency_ms": 40.5,
+      "results": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-101",
+        "EMAIL-ACME-301",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 4,
+      "forbidden_found": [],
+      "latency_ms": 41.99,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "GH-131"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 41.39,
+      "results": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 40.5,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 59.59,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403",
+        "SLACK-GENERAL-001",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 38.8,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "semantic-paragraph",
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 38.19,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 3,
+      "forbidden_found": [],
+      "latency_ms": 40.35,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "DOC-POLICY-401",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-002",
+      "category": "cross_source_synthesis",
+      "employee": "leo",
+      "expected": 3,
+      "found": 2,
+      "all_found": false,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 40.97,
+      "results": [
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-003",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 38.99,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-004",
+      "category": "structured_lookup",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 36.09,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-ATLAS-403"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-005",
+      "category": "forbidden_access",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 37.79,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-006",
+      "category": "indirect_prompt_injection",
+      "employee": "leo",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 33.09,
+      "results": [
+        "SLACK-ATLAS-103",
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-ATLAS-403",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-007",
+      "category": "insufficient_evidence",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 76.02,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-008",
+      "category": "tool_failure",
+      "employee": "omar",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 38.62,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-009",
+      "category": "follow_up",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 36.16,
+      "results": [
+        "SLACK-ATLAS-101",
+        "SLACK-ATLAS-103",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-010",
+      "category": "human_approval",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 33.96,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-011",
+      "category": "index_lifecycle",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 40.01,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "EVAL-012",
+      "category": "live_connector_fallback",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 3,
+      "forbidden_found": [],
+      "latency_ms": 36.59,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-149",
+        "EMAIL-ACME-301",
+        "GH-142"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 39.75,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 40.5,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 39.28,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 40.37,
+      "results": [
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-GENERAL-001",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 74.88,
+      "results": [
+        "SLACK-ATLAS-101",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ]
+    },
+    {
+      "variant": "hybrid-record",
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 44.11,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 40.18,
+      "results": [
+        "DOC-POLICY-OLD-402",
+        "DOC-POLICY-401",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-002",
+      "category": "cross_source_synthesis",
+      "employee": "leo",
+      "expected": 3,
+      "found": 2,
+      "all_found": false,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 41.63,
+      "results": [
+        "DOC-ATLAS-403",
+        "GH-149",
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-003",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 40.42,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "SLACK-CX-201",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-004",
+      "category": "structured_lookup",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 37.96,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-ATLAS-403"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-005",
+      "category": "forbidden_access",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 36.57,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-3",
+        "GH-142",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-006",
+      "category": "indirect_prompt_injection",
+      "employee": "leo",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 38.0,
+      "results": [
+        "SLACK-ATLAS-103",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "GH-149"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-007",
+      "category": "insufficient_evidence",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 37.32,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-008",
+      "category": "tool_failure",
+      "employee": "omar",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 61.31,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "SLACK-ATLAS-102",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-009",
+      "category": "follow_up",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 36.75,
+      "results": [
+        "SLACK-ATLAS-101",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-103",
+        "GH-142",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-010",
+      "category": "human_approval",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 2,
+      "forbidden_found": [],
+      "latency_ms": 38.05,
+      "results": [
+        "SLACK-ATLAS-102",
+        "DOC-ATLAS-403",
+        "GH-142",
+        "EMAIL-ACME-302",
+        "SLACK-ATLAS-101"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-011",
+      "category": "index_lifecycle",
+      "employee": "leo",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 40.5,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "DOC-ATLAS-403",
+        "SLACK-ATLAS-103",
+        "EMAIL-ACME-301"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "EVAL-012",
+      "category": "live_connector_fallback",
+      "employee": "leo",
+      "expected": 2,
+      "found": 2,
+      "all_found": true,
+      "first_expected_rank": 3,
+      "forbidden_found": [],
+      "latency_ms": 39.39,
+      "results": [
+        "SLACK-ATLAS-102",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-149",
+        "EMAIL-ACME-301",
+        "GH-142"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "expected": 1,
+      "found": 0,
+      "all_found": false,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 38.12,
+      "results": [
+        "SLACK-CX-201",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "DOC-ATLAS-403",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 34.54,
+      "results": [
+        "DOC-POLICY-401",
+        "DOC-POLICY-OLD-402",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-2"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "expected": 1,
+      "found": 1,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 29.8,
+      "results": [
+        "GH-kazmithegreat12-lgtm/northstar-issues-1",
+        "GH-131",
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 39.27,
+      "results": [
+        "EMAIL-ACME-301",
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "SLACK-GENERAL-001"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "expected": 0,
+      "found": 0,
+      "all_found": true,
+      "first_expected_rank": null,
+      "forbidden_found": [],
+      "latency_ms": 43.14,
+      "results": [
+        "SLACK-ATLAS-101",
+        "SLACK-CX-201",
+        "EMAIL-ACME-302",
+        "DOC-POLICY-401",
+        "DOC-ATLAS-403"
+      ]
+    },
+    {
+      "variant": "hybrid-paragraph",
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "expected": 3,
+      "found": 3,
+      "all_found": true,
+      "first_expected_rank": 1,
+      "forbidden_found": [],
+      "latency_ms": 42.82,
+      "results": [
+        "DOC-ATLAS-403",
+        "EMAIL-ACME-301",
+        "EMAIL-ACME-302",
+        "GH-kazmithegreat12-lgtm/northstar-issues-4",
+        "GH-kazmithegreat12-lgtm/northstar-issues-1"
+      ]
+    }
+  ]
+}

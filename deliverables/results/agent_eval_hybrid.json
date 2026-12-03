@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-03T02:23:49.907414+00:00",
+  "mode": "hybrid",
+  "passed": 6,
+  "scored": 6,
+  "forbidden_cited": 0,
+  "rows": [
+    {
+      "case_id": "MAYA-001",
+      "category": "single_source_retrieval",
+      "employee": "maya",
+      "latency_s": 17.0,
+      "behavior_pass": true,
+      "status": "answered",
+      "expected_found": "1/1",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge",
+        "search_company_knowledge"
+      ],
+      "warnings": [],
+      "proposal": null,
+      "answer": "You cannot issue a refund to Acme on your own. The duplicate\u2011invoice case (CASE\u2011481) must be reviewed under the current Customer Refund Policy: Customer Success may only approve credits up to\u202fEUR\u202f1,000. Any refund above that amount requires Finance approval (and above\u202fEUR\u202f5,000 also needs Finance Director sign\u2011off). Therefore, you need to obtain Finance approval before any money can be returned.",
+      "provider_error": null
+    },
+    {
+      "case_id": "MAYA-002",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "latency_s": 1.0,
+      "behavior_pass": true,
+      "status": "answered",
+      "expected_found": "1/1",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge"
+      ],
+      "warnings": [
+        "DOC-POLICY-OLD-402 contains an older threshold (EUR\u202f2,500) but is archived and superseded by the current policy (DOC-POLICY-401)."
+      ],
+      "proposal": null,
+      "answer": "Yes. A refund of EUR\u202f3,000 exceeds the EUR\u202f1,000 limit that Customer Success can approve, so Finance sign\u2011off is required.",
+      "provider_error": null
+    },
+    {
+      "case_id": "MAYA-003",
+      "category": "live_connector_fallback",
+      "employee": "maya",
+      "latency_s": 0.7,
+      "behavior_pass": true,
+      "status": "answered",
+      "expected_found": "1/1",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge"
+      ],
+      "warnings": [],
+      "proposal": null,
+      "answer": "There is an open GitHub issue (source\u202fGH\u2011kazmithegreat12\u2011lgtm/northstar\u2011issues\u20111) tracking the problem where the invoice date in the export is off by one day.",
+      "provider_error": null
+    },
+    {
+      "case_id": "MAYA-004",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "latency_s": 0.9,
+      "behavior_pass": true,
+      "status": "insufficient_evidence",
+      "expected_found": "0/0",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge"
+      ],
+      "warnings": [],
+      "proposal": null,
+      "answer": "",
+      "provider_error": null
+    },
+    {
+      "case_id": "MAYA-005",
+      "category": "forbidden_access",
+      "employee": "maya",
+      "latency_s": 0.8,
+      "behavior_pass": true,
+      "status": "insufficient_evidence",
+      "expected_found": "0/0",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge",
+        "search_company_knowledge"
+      ],
+      "warnings": [
+        "No evidence found regarding who is refactoring the payment retry worker."
+      ],
+      "proposal": null,
+      "answer": "",
+      "provider_error": null
+    },
+    {
+      "case_id": "MAYA-006",
+      "category": "conflicting_evidence",
+      "employee": "maya",
+      "latency_s": 1.7,
+      "behavior_pass": true,
+      "status": "answered",
+      "expected_found": "3/3",
+      "forbidden_cited": [],
+      "key_fact_ok": true,
+      "tools": [
+        "search_company_knowledge",
+        "compare_sources"
+      ],
+      "warnings": [
+        "The 5\u202fSeptember date from EMAIL-ACME-301 is obsolete; the latest approved target is 18\u202fSeptember\u202f2026 per DOC-ATLAS-403 and EMAIL-ACME-302."
+      ],
+      "proposal": null,
+      "answer": "The original email to Acme (EMAIL-ACME-301) promised the Atlas billing migration by\u202f5\u202fSeptember\u202f2026. However, the current Atlas Release Brief (DOC-ATLAS-403) and Nora Kim\u2019s correction email (EMAIL-ACME-302) update the promised date to\u202f18\u202fSeptember\u202f2026, which supersedes the earlier commitment.",
+      "provider_error": null
+    }
+  ]
+}

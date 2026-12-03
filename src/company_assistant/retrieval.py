@@ -46,3 +46,26 @@ def lexical_search(
         reverse=True,
     )
     return results[:limit]
+
+
+RRF_K = 60
+
+
+def reciprocal_rank_fusion(
+    rankings: list[list[SearchResult]], limit: int = 4
+) -> list[SearchResult]:
+    """Fuse ranked lists by 1 / (RRF_K + rank); robust to incomparable scores.
+
+    Lexical scores (token coverage) and cosine similarities are on different
+    scales, so only ranks are combined. Ties keep the first list's order.
+    """
+
+    fused: dict[str, float] = {}
+    documents: dict[str, CompanyDocument] = {}
+    for ranking in rankings:
+        for rank, result in enumerate(ranking, start=1):
+            source_id = result.document.source_id
+            fused[source_id] = fused.get(source_id, 0.0) + 1.0 / (RRF_K + rank)
+            documents.setdefault(source_id, result.document)
+    ordered = sorted(fused.items(), key=lambda item: item[1], reverse=True)[:limit]
+    return [SearchResult(document=documents[sid], score=score) for sid, score in ordered]
