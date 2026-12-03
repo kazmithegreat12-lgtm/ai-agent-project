@@ -108,4 +108,4 @@ Speaker: Kashif Kazmi · about 10–12 minutes · the same text is in the PowerP
 
 ## Slide 15 — Thank you
 
-- Thank you. I'm happy to take questions — and to show anything again in the app.
+- Thank you for your attention. I would be pleased to answer any questions — and to show anything again in the app.
