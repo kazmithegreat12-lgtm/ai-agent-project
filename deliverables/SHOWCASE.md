@@ -73,6 +73,7 @@ Use this document to prepare a concise evidence-based demonstration. Do not writ
 - **Identity:** A profile selector stands in for authentication. Permissions are per role, not per user, and there is no field-level redaction inside permitted records.
 - **Local index:** Qdrant local mode allows one process at a time. Requests open the index briefly and retry; a shared deployment would need a Qdrant server.
 - **Simulated sending:** Approved actions go to a local outbox only.
+- **Container not verified:** `Dockerfile` and `docker-compose.yml` exist, but the image was not built on the development machine (no Docker installed).
 
 ## What Real Deployment Would Still Require
 

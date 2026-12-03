@@ -152,7 +152,7 @@ Final semantic + agent run. Use `Pass`, `Partial`, or `Fail`.
   - The 👍/👎 control (with reason) is live in the app and at `POST /feedback`. Only the answer ID, rating, reason, mode, status, role, and time are stored.
   - No real employee feedback exists yet (prototype). The dashboard shows counts as they arrive.
   - Decision: collect at least 30 ratings during a pilot before tuning prompts.
-- **Container startup evidence:** Not done. Docker packaging (Phase 9) is optional and was deprioritized to protect evaluation quality before the deadline.
+- **Container startup evidence:** `Dockerfile` and `docker-compose.yml` were added (ports 8501 and 8000; secrets from `.env` at runtime; named volumes for the index, generated data, and feedback; `/health` healthcheck). They were **not built**, because Docker is not installed on the development machine. A container simulation passed: only the files the image copies, no secrets, the database was created, `/health` returned 200, evidence mode answered, and GitHub fell back to `local_only`.
 
 ## Failure Analysis
 
@@ -185,7 +185,7 @@ Final semantic + agent run. Use `Pass`, `Partial`, or `Fail`.
 - **Identity:** the profile selector is not authentication. Permissions are per role, not per user, with no field-level redaction inside permitted records.
 - **Small evaluation set:** 18 cases. Differences of 1–2 cases are indicative, not conclusive.
 - **Local infrastructure:** Qdrant local mode serves a single machine with brief locking; sending is simulated.
-- **No container yet:** startup from a clean checkout is documented in the README, but not packaged.
+- **Container not verified:** the Docker files exist but were not built on the development machine. The image will be large (CUDA wheels from the locked `torch`).
 
 ## Release Recommendation
 

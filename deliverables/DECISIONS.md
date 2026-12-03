@@ -226,3 +226,24 @@ Record meaningful product and architecture decisions, not every small edit.
   - containerization;
   - at least 30 real feedback ratings.
 - **Status:** Accepted
+
+### Decision 11: Package as one image with two compose services
+
+- **Phase:** 9, Package the Product (optional)
+- **Context:** Teammates should be able to start both interfaces from a clean checkout, without secrets in the image.
+- **Options considered:**
+  - (a) Two Dockerfiles.
+  - (b) One image, two compose services (app and API) sharing named volumes. **Chosen:** less duplication, identical dependencies.
+  - (c) A slimmer image with CPU-only torch. **Rejected for now:** it would change the lock file right before the deadline.
+- **Decision and owner:**
+  - `Dockerfile` (python:3.13-slim + uv 0.13.5, `uv sync --frozen`, embedding model fetched at build time, non-root user).
+  - `docker-compose.yml`: ports 8501 and 8000; `.env` as `env_file`; volumes for `data/index`, `data/generated`, `data/feedback`; healthcheck on `/health`.
+  - Owner: Kashif Kazmi.
+- **Evidence:**
+  - Static checks: all COPY sources exist, and the compose file parses.
+  - Container simulation with only the image's files and no secrets: database created, `/health` returned 200, evidence mode answered, GitHub `local_only` fallback.
+  - **Not built**, because Docker is not installed on the development machine.
+- **Consequences:**
+  - The image is large because of the locked CUDA wheels.
+  - Two containers share the Qdrant local folder; the existing lock-and-retry handles it, but a Qdrant server is recommended beyond the demo.
+- **Status:** Accepted (verification pending on a machine with Docker)

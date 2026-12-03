@@ -1,0 +1,26 @@
+# Never send secrets or local state into the build context.
+.env
+.env.*
+!.env.example
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+.mypy_cache
+.vscode
+.idea
+
+# Generated or rebuildable local data (mounted as volumes at runtime instead).
+data/index
+data/generated
+data/feedback
+
+# Large files the containers do not need.
+assets
+deliverables/*.pptx
+deliverables/*.pdf
+deliverables/screenshots
+*.drawio
+*.psd

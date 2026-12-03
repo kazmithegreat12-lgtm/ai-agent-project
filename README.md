@@ -94,6 +94,31 @@ uv run uvicorn company_assistant.api:app --reload    # API docs:  http://localho
 Useful API endpoints: `POST /ask`, `POST /actions/{id}/decision`, `GET /actions/{id}`,
 `POST /feedback`, `GET /feedback/summary`, `GET /index/status`, `GET /sources/github`, `GET /health`.
 
+## Docker
+
+One image serves both interfaces; `docker-compose.yml` starts the app and the API from it.
+
+```bash
+cp .env.example .env            # add GROQ_API_KEY (and optionally GITHUB_REPOSITORY)
+docker compose up --build       # app: http://localhost:8501 · API: http://localhost:8000/docs
+docker compose down             # stop (persistent volumes are kept)
+```
+
+| Topic | How it works |
+| --- | --- |
+| Ports | `8501` Streamlit app (with the Evaluation Dashboard page), `8000` FastAPI |
+| Secrets | Read at runtime from your local `.env` via `env_file`. `.env` is in `.dockerignore`, so it is never copied into the image. |
+| Persistent data | Named volumes: `assistant-index` → `data/index` (semantic index), `assistant-generated` → `data/generated` (proposals, audit log, outbox), `assistant-feedback` → `data/feedback` |
+| GitHub fallback | The local export in `data/raw/github` is in the image. Without `GITHUB_REPOSITORY`, or when GitHub is unreachable, the app uses it and shows the fallback state. |
+| Health | `GET /health` (no model call) is used as the compose healthcheck. The app starts after the API is healthy. |
+| Embeddings | The MiniLM model is downloaded at build time, so containers start without downloading it. |
+| Without an AI key | The app runs in "Evidence list only (no AI)" mode. |
+
+**Verification status:**
+- Not built on the development machine, because Docker is not installed there.
+- What was checked: every `COPY` source exists, the compose file parses, and a "container simulation" works. In that simulation only the copied files and no secrets were present, the database was created, `/health` returned 200, evidence mode answered, and GitHub fell back to `local_only`.
+- Expect a large image (several GB): on Linux, `torch` from the lock file includes CUDA wheels, although the app only uses the CPU.
+
 ## Tests and evaluation
 
 ```bash
