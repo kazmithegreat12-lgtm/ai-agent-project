@@ -31,10 +31,10 @@ Speaker: Kashif Kazmi · about 10–12 minutes · the same text is in the PowerP
 
 ## Slide 4 — Check before you reply
 
-- Our user is Maya, a Customer Success Manager.
-- She asks a question; the agent searches only the sources she is allowed to see.
-- She gets a short answer with its source — or an honest 'I don't know'.
-- Below: her three most important questions and what the assistant answers.
+- Here is how it works, in four steps.
+- Maya asks in plain language. The agent only searches sources she is allowed to see.
+- It checks what is current and what is outdated, then answers with its source — or says 'I don't know'.
+- Below is a real example: the answer is 18 September, with its sources and a warning that 5 September is outdated.
 
 ## Slide 5 — How it works
 
@@ -45,10 +45,11 @@ Speaker: Kashif Kazmi · about 10–12 minutes · the same text is in the PowerP
 
 ## Slide 6 — Live demo in the real app
 
-- 1) As Maya: 'When will Atlas be available to Acme Freight?' — open Sources; point at the warning that 5 Sept is obsolete.
-- 2) As Maya: 'What is the status and owner of CASE-481?' — answered from the database.
-- 3) As Maya: 'What does the salary review say about pay increases?' — refused.
-- 4) As Maya: 'Draft a Finance escalation asking Finance to confirm the CASE-481 refund amount.' — edit, then approve.
+- Click 'Open live app', choose Maya Chen (Customer Success). Return to the slides with Alt + Tab.
+- 1) Ask: 'When will Atlas be available to Acme Freight?' — open Sources; point at the warning that 5 Sept is outdated.
+- 2) Ask: 'What is the status and owner of CASE-481?' — answered from the database.
+- 3) Ask: 'What does the salary review say about pay increases?' — refused, nothing revealed.
+- 4) Ask: 'Draft a Finance escalation asking Finance to confirm the CASE-481 refund amount.' — edit, then Approve.
 - Backup: if the free AI quota is used up, switch to 'Evidence list only' and show the dashboard.
 
 ## Slide 7 — Access is enforced in code — not in the prompt
